@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Révision : Trains Épicycloïdaux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .gear-bg { background-color: #f8fafc; border: 1px solid #e2e8f0; }
+        .hatching { fill: url(#hatch); }
+        .solution-box { border-left: 4px solid #3b82f6; background-color: #eff6ff; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-normal p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200">
+        <!-- Header -->
+        <header class="bg-blue-700 text-white p-6">
+            <h1 class="text-3xl font-bold">Trains Épicycloïdaux : Fiche de Révision</h1>
+            <p class="mt-2 text-blue-100">Essentiel du cours et 10 exercices avec schémas cinématiques</p>
+        </header>
+
+        <!-- Memento Section -->
+        <section class="p-6 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                <span class="mr-2">📚</span> L'Essentiel à Savoir
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="p-4 gear-bg rounded-lg">
+                        <h3 class="font-bold text-sm uppercase text-gray-500 mb-2">1. Schéma de Principe</h3>
+                        <svg viewBox="0 0 400 200" class="w-full h-auto">
+                            <defs>
+                                <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                    <line x1="0" y1="0" x2="0" y2="4" stroke="#94a3b8" stroke-width="1" />
+                                </pattern>
+                            </defs>
+                            <!-- Axe central -->
+                            <line x1="50" y1="100" x2="350" y2="100" stroke="#64748b" stroke-width="2" stroke-dasharray="8 4" />
+                            <!-- Planétaire 1 -->
+                            <rect x="180" y="70" width="10" height="60" fill="#3b82f6" />
+                            <text x="175" y="65" font-size="12" font-weight="bold">1</text>
+                            <!-- Satellite 2 -->
+                            <rect x="180" y="10" width="10" height="40" fill="#10b981" />
+                            <text x="175" y="5" font-size="12" font-weight="bold">2</text>
+                            <!-- Porte-Satellite -->
+                            <path d="M185 100 L185 30 L220 30" fill="none" stroke="#ef4444" stroke-width="3" />
+                            <text x="225" y="35" font-size="12" font-weight="bold" fill="#ef4444">PS</text>
+                            <!-- Couronne 3 -->
+                            <rect x="140" y="5" width="90" height="5" fill="#f59e0b" />
+                            <rect x="140" y="190" width="90" height="5" fill="#f59e0b" />
+                            <text x="140" y="205" font-size="12" font-weight="bold" fill="#f59e0b">3</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="space-y-3 text-sm">
+                    <p><strong>Formule de Willis :</strong> <br> \(\frac{\omega_{3} - \omega_{ps}}{\omega_{1} - \omega_{ps}} = (-1)^n \frac{Z_{1}}{Z_{3}}\)</p>
+                    <p><strong>Condition Géométrique :</strong> <br> \(Z_3 = Z_1 + 2 \cdot Z_2\)</p>
+                    <div class="bg-yellow-50 p-3 rounded border border-yellow-200">
+                        <p class="font-bold text-yellow-800">Note :</p>
+                        <p>Si la couronne (3) est <strong>fixe</strong> : <br> \(\omega_{ps} = \omega_1 \cdot \frac{Z_1}{Z_1 + Z_3}\)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section class="p-6">
+            <h2 class="text-xl font-bold text-blue-800 mb-6 flex items-center">
+                <span class="mr-2">✏️</span> 10 Exercices d'Entraînement
+            </h2>
+
+            <div class="space-y-12">
+                <!-- Exercice 1 -->
+                <div class="border-b pb-8">
+                    <h3 class="font-bold text-lg mb-2">Exercice 1 : Calcul de Denture</h3>
+                    <p class="text-gray-700 mb-4">Un train possède un planétaire \(Z_1 = 18\) et des satellites \(Z_2 = 32\). Calculez \(Z_3\).</p>
+                    <div class="solution-box p-4 rounded">
+                        <p class="font-bold text-blue-800 mb-1 italic text-sm">Solution :</p>
+                        <p>\(Z_3 = Z_1 + 2 \cdot Z_2 = 18 + 2(32) = 18 + 64 = \mathbf{82 \text{ dents}}.\)</p>
+                    </div>
+                </div>
+
+                <!-- Exercice 2 & 3 -->
+                <div class="border-b pb-8">
+                    <h3 class="font-bold text-lg mb-2">Exercice 2 & 3 : Couronne Fixe</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-gray-700 mb-4">\(Z_1 = 20, Z_3 = 80\). La couronne est fixe (\(\omega_3 = 0\)). Entrée \(N_1 = 1500 \text{ tr/min}\).</p>
+                            <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+                                <li>Calculer le rapport \(R = N_{ps}/N_1\)</li>
+                                <li>Calculer la vitesse de sortie \(N_{ps}\)</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 gear-bg rounded">
+                            <svg viewBox="0 0 200 120" class="w-full h-32">
+                                <!-- Diagram with fixed marks -->
+                                <line x1="10" y1="60" x2="190" y2="60" stroke="#64748b" stroke-dasharray="4 2" />
+                                <rect x="95" y="40" width="8" height="40" fill="#3b82f6" />
+                                <rect x="95" y="10" width="8" height="25" fill="#10b981" />
+                                <rect x="70" y="5" width="60" height="5" fill="#f59e0b" />
+                                <!-- Hatching for fixed 3 -->
+                                <rect x="70" y="0" width="60" height="5" class="hatching" />
+                                <text x="140" y="15" font-size="10">3 Fixe</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="solution-box p-4 rounded mt-4">
+                        <p class="font-bold text-blue-800 mb-1 italic text-sm">Solution :</p>
+                        <p>\(R = \frac{Z_1}{Z_1+Z_3} = \frac{20}{100} = \mathbf{0,2}\)</p>
+                        <p>\(N_{ps} = 1500 \times 0,2 = \mathbf{300 \text{ tr/min}}\)</p>
+                    </div>
+                </div>
+
+                <!-- Exercice 4 -->
+                <div class="border-b pb-8">
+                    <h3 class="font-bold text-lg mb-2">Exercice 4 : L'Inverseur</h3>
+                    <p class="text-gray-700 mb-4">On bloque le porte-satellites (\(N_{ps} = 0\)). \(Z_1 = 30, Z_3 = 90\). Si \(N_1 = 100 \text{ tr/min}\), déterminez \(N_3\).</p>
+                    <div class="solution-box p-4 rounded">
+                        <p class="font-bold text-blue-800 mb-1 italic text-sm">Solution :</p>
+                        <p>Dans ce cas, c'est un engrenage à train simple : \(\frac{N_3}{N_1} = - \frac{Z_1}{Z_3}\)</p>
+                        <p>\(N_3 = 100 \times (-\frac{30}{90}) = \mathbf{-33,33 \text{ tr/min}}\). (Rotation inverse).</p>
+                    </div>
+                </div>
+
+                <!-- Exercice 5 -->
+                <div class="border-b pb-8">
+                    <h3 class="font-bold text-lg mb-2">Exercice 5 : Le Multiplicateur</h3>
+                    <p class="text-gray-700 mb-4">L'entrée est sur le <strong>Porte-Satellites</strong> et la sortie sur le <strong>Planétaire 1</strong>. La couronne \(Z_3 = 100\) est fixe. \(Z_1 = 25\).</p>
+                    <div class="solution-box p-4 rounded text-sm">
+                        <p class="font-bold text-blue-800 mb-1 italic">Solution :</p>
+                        <p>On inverse le rapport habituel : \(R = \frac{N_1}{N_{ps}} = \frac{Z_1 + Z_3}{Z_1}\)</p>
+                        <p>\(R = \frac{25 + 100}{25} = \frac{125}{25} = \mathbf{5}\). (La vitesse est multipliée par 5).</p>
+                    </div>
+                </div>
+
+                <!-- Exercice 6 -->
+                <div class="border-b pb-8">
+                    <h3 class="font-bold text-lg mb-2">Exercice 6 : Train à Double Satellite</h3>
+                    <p class="text-gray-700 mb-4">Deux satellites sur le même axe : \(Z_{2a}=40\) avec \(Z_1=20\), et \(Z_{2b}=20\) avec \(Z_3=80\).</p>
+                    <div class="p-4 gear-bg rounded mb-4">
+                        <svg viewBox="0 0 300 150" class="w-full h-40">
+                            <!-- Double satellite visual -->
+                            <line x1="50" y1="75" x2="250" y2="75" stroke="#ccc" stroke-dasharray="4" />
+                            <rect x="145" y="60" width="10" height="30" fill="#3b82f6" title="Z1" />
+                            <rect x="145" y="20" width="10" height="35" fill="#10b981" title="Z2a" />
+                            <rect x="155" y="30" width="10" height="20" fill="#059669" title="Z2b" />
+                            <rect x="130" y="5" width="60" height="5" fill="#f59e0b" title="Z3" />
+                        </svg>
+                    </div>
+                    <div class="solution-box p-4 rounded">
+                        <p class="font-bold text-blue-800 mb-1 italic text-sm">Solution :</p>
+                        <p>Raison de Willis : \(r_b = (-1)^1 \cdot \frac{Z_1 \cdot Z_{2b}}{Z_{2a} \cdot Z_3} = - \frac{20 \cdot 20}{40 \cdot 80} = - \frac{400}{3200} = \mathbf{-0,125}\).</p>
+                    </div>
+                </div>
+
+                <!-- Exercices 7, 8, 9, 10 Summary -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 border rounded shadow-sm">
+                        <h4 class="font-bold">Ex 7 : Montage</h4>
+                        <p class="text-xs">\(Z_1=21, Z_2=30, Z_3=80\). Possible ?</p>
+                        <p class="text-xs text-red-600 mt-2 font-bold">Non : 21 + 2(30) = 81 ≠ 80.</p>
+                    </div>
+                    <div class="p-4 border rounded shadow-sm">
+                        <h4 class="font-bold">Ex 8 : Treuil</h4>
+                        <p class="text-xs">\(Z_1=15, Z_3=75, N_{in}=3000\).</p>
+                        <p class="text-xs text-blue-800 mt-2">\(N_{out} = 3000 \cdot \frac{15}{90} = 500 \text{ tr/min}\).</p>
+                    </div>
+                    <div class="p-4 border rounded shadow-sm">
+                        <h4 class="font-bold">Ex 9 : Willis Inversé</h4>
+                        <p class="text-xs">\(N_1=1000, N_{ps}=200, Z_1=20, Z_3=80\).</p>
+                        <p class="text-xs text-blue-800 mt-2">\(N_3 = 0 \text{ tr/min}\) (C'est la définition du blocage).</p>
+                    </div>
+                    <div class="p-4 border rounded shadow-sm">
+                        <h4 class="font-bold">Ex 10 : Cascade</h4>
+                        <p class="text-xs">Train (R=0,25) + Simple (R=0,5).</p>
+                        <p class="text-xs text-blue-800 mt-2">\(R_{global} = 0,25 \times 0,5 = 0,125\).</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 p-6 text-center text-sm text-gray-500 border-t">
+            <p>Fiche préparée pour Wij - Bonne révision en STE/STM</p>
+            <button onclick="window.print()" class="mt-4 no-print bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition">
+                Imprimer la fiche (PDF)
+            </button>
+        </footer>
+    </div>
+
+</body>
+</html>
